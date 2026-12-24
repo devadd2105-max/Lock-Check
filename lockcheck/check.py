@@ -25,9 +25,15 @@ def number(v):
 
 
 def soonest(*timers):
-    """The first timer to lock the screen wins. 0 means that one is off; None means unread."""
+    """The first timer to lock the screen wins. 0 means that one is off; None means unread.
+    "Never locks" (0) is said only when every timer was read."""
     on = [t for t in timers if t]
-    return min(on) if on else (0 if 0 in timers else None)
+    return min(on) if on else (None if None in timers else 0)
+
+
+def timer(v):
+    """An answer of "" means the command worked and the value is not set, so that timer is off."""
+    return 0 if v == "" else number(v)
 
 
 def mac_auto_login():
@@ -57,7 +63,7 @@ def windows():
     idle = ps("(Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System').InactivityTimeoutSecs")
     saver = ps("$d=Get-ItemProperty 'HKCU:\\Control Panel\\Desktop'; if($d.ScreenSaveActive -eq '1' -and $d.ScreenSaverIsSecure -eq '1'){$d.ScreenSaveTimeOut}else{0}")
     fw = ps("(Get-NetFirewallProfile | Where-Object {-not $_.Enabled}).Count")
-    lock = soonest(number(idle), number(saver))
+    lock = soonest(timer(idle), timer(saver))
     return {"disk_encrypted": None if vol is None else vol == "On",
             "auto_login": None if auto is None else auto == "1",
             "lock_seconds": lock,
