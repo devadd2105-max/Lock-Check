@@ -14,7 +14,7 @@ python3 -m lockcheck --facts
 
 Run it as administrator on Windows to read BitLocker. Anything it cannot read is listed as not checked.
 
-A workflow in this repo runs it on real Windows, Linux and macOS machines supplied by GitHub.
+A workflow in this repo runs it on real machines supplied by GitHub. It has passed on Windows and Linux; macOS has not been verified yet.
 
 ## Limits
 - It cannot stop a theft, find the device or wipe it. Turn on your system's find-my-device feature yourself.
