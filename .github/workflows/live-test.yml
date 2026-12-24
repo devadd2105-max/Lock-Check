@@ -1,0 +1,19 @@
+name: live-test
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  live:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Check a real machine
+        shell: bash
+        run: |
+          { echo "### ${{ matrix.os }}"; echo '```'; python -m lockcheck --facts 2>&1 || true; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"

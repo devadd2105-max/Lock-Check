@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lock-Check: what a thief would get</title>
+<meta name="description" content="If your laptop were lost or stolen today, what would the finder get? This reads four settings on Windows, macOS or Linux: disk encryption, automatic sign-in, screen locking and the firewall. It changes nothing. Python 3.10+, no other packages.">
+<meta name="author" content="Balamurugan Devadarshan">
+<meta name="theme-color" content="#060b1f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/terminal.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="who" href="https://devadd2105-max.github.io/"><span class="logo">BD</span><span><b>devadarshan</b>@sec:~/lock-check</span></a>
+  <nav class="nav" aria-label="On this page"><a href="#run-it">run it</a><a href="#limits">limits</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="term">
+    <div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>~/lock-check — bash</span></div>
+    <div class="body">
+      <p class="prompt" aria-hidden="true"><b>$</b> ./lock-check --about<span class="cursor"></span></p>
+      <h1>Lock-Check</h1>
+      <p class="tagline">what a thief would get</p>
+      <p class="summary">If your laptop were lost or stolen today, what would the finder get? This reads four settings on Windows, macOS or Linux: disk encryption, automatic sign-in, screen locking and the firewall. It changes nothing. Python 3.10+, no other packages.</p>
+      <ul class="chips" aria-label="Topics"><li>lost laptop</li><li>encryption</li><li>python</li></ul>
+      <div class="actions"><a class="btn pri" href="https://github.com/devadd2105-max/Lock-Check">View the code</a><a class="btn sec" href="#run-it">Read on</a></div>
+    </div>
+  </div>
+  <ul class="stats" aria-label="Key facts"><li class="stat"><div class="v">4</div><div class="l">settings read</div><div class="n">changes nothing</div></li><li class="stat"><div class="v">3</div><div class="l">systems</div><div class="n">Windows, macOS, Linux</div></li><li class="stat"><div class="v">0</div><div class="l">unknowns passed as safe</div><div class="n">listed as not checked</div></li></ul>
+  <section id="run-it" aria-labelledby="h-run-it"><h2 id="h-run-it">run it</h2><pre><code>python3 -m lockcheck --facts</code></pre><p>Run it as administrator on Windows to read BitLocker. Anything it cannot read is listed as not checked.</p><p>A workflow in this repo runs it on real Windows, Linux and macOS machines supplied by GitHub.</p></section><section id="limits" aria-labelledby="h-limits"><h2 id="h-limits">limits</h2><ul class="log"><li><span>It cannot stop a theft, find the device or wipe it. Turn on your system's find-my-device feature yourself.</span></li><li><span>Screen lock on macOS, and automatic sign-in and firewall on Linux, are not read yet.</span></li><li><span>Encryption does not protect a computer that is stolen while unlocked.</span></li></ul></section>
+</main>
+<footer><div class="wrap">
+  <span>Built by Balamurugan <b>Devadarshan</b></span>
+  <span><a href="https://devadd2105-max.github.io/">Portfolio</a> · <a href="https://github.com/devadd2105-max/Lock-Check">Source on GitHub</a></span>
+</div></footer>
+</body>
+</html>
